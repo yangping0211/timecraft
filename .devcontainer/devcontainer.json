@@ -1,0 +1,58 @@
+{
+  "name": "Timecraft Dev",
+  // 既存のdb用compose + DevContainer用のapp追加composeを合体
+  "dockerComposeFile": ["../compose.yml", "compose.devcontainer.yml"],
+  // VS Code がアタッチするサービス（= appコンテナ）
+  "service": "app",
+  // リポジトリがマウントされる場所
+  "workspaceFolder": "/workspace",
+  // DevContainer終了時のふるまい
+  "shutdownAction": "stopCompose",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "21",
+      "jdkDistro": "tem"
+    }
+  },
+  // ポート転送（Swagger/アプリ用）
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": {
+      "label": "Spring Boot",
+      "onAutoForward": "notify"
+    }
+  },
+  "postCreateCommand": "chmod +x ./gradlew && ./gradlew classes testClasses",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "editor.detectIndentation": false,
+        "editor.formatOnSave": false,
+        "java.saveActions.organizeImports": true,
+        "[java]": {
+          "editor.defaultFormatter": "josevseb.google-java-format-for-vs-code",
+          "editor.formatOnSave": true
+        },
+        "[spring-boot-properties-yaml]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode",
+          "editor.formatOnSave": true
+        },
+        "[jsonc]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode",
+          "editor.formatOnSave": true
+        }
+      },
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "vmware.vscode-boot-dev-pack",
+        "josevseb.google-java-format-for-vs-code",
+        "esbenp.prettier-vscode",
+        "editorconfig.editorconfig"
+      ]
+    }
+  },
+  "remoteEnv": {
+    "GRADLE_USER_HOME": "/workspace/.gradle"
+  },
+  "remoteUser": "vscode"
+}

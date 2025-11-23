@@ -1,0 +1,8 @@
+spring:
+  flyway:
+    enabled: true
+    schemas: app
+    default-schema: app
+  jpa:
+    hibernate:
+      ddl-auto: none

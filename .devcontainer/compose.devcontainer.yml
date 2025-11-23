@@ -1,0 +1,13 @@
+services:
+  app:
+    image: mcr.microsoft.com/devcontainers/base:bookworm
+    container_name: timecraft-app
+    volumes:
+      - .:/workspace
+    command: sleep infinity
+    environment:
+      TZ: Asia/Tokyo
+    user: vscode
+    depends_on:
+      db:
+        condition: service_healthy
